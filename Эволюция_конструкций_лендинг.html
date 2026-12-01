@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эволюция конструкции — Трек 03 | ИТМО</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f6f2;
+      --surface-alt: #eceae3;
+      --ink: #0c0e12;
+      --ink-sec: #434a59;
+      --ink-muted: #6e7687;
+      --line: #e2e4ea;
+      --line-strong: #c6cad6;
+      --blue: #0052ff;
+      --blue-hover: #0041cc;
+      --blue-soft: rgba(0, 82, 255, 0.08);
+      --orange: #d95d16;
+      --orange-soft: rgba(217, 93, 22, 0.10);
+      --teal: #0b7a65;
+      --teal-soft: rgba(11, 122, 101, 0.10);
+      --indigo: #4338ca;
+      --indigo-soft: rgba(67, 56, 202, 0.09);
+      --green: #0a7f5a;
+      --green-soft: rgba(10, 127, 90, 0.10);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --red: #c81e1e;
+      --red-soft: rgba(200, 30, 30, 0.09);
+      --section-accent: var(--blue);
+      --section-soft: var(--blue-soft);
+      --radius: 6px;
+      --radius-lg: 10px;
+      --font-sans: "Golos Text", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    }
+
+    #block2 { --section-accent: var(--orange); --section-soft: var(--orange-soft); }
+    #block3 { --section-accent: var(--teal); --section-soft: var(--teal-soft); }
+    #block4 { --section-accent: var(--indigo); --section-soft: var(--indigo-soft); }
+    #block5 { --section-accent: var(--orange); --section-soft: var(--orange-soft); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-square {
+      width: 24px;
+      height: 24px;
+      background: var(--ink);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 3px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--ink-sec);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--ink);
+      border-bottom-color: var(--blue);
+    }
+
+    .course-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--orange), var(--teal), var(--indigo));
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--section-accent);
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 4.8vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -0.032em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-copy p {
+      font-size: 17px;
+      color: var(--ink-sec);
+      margin-bottom: 24px;
+      max-width: 490px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius);
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* Index Strip */
+    .index-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .index-cell {
+      padding: 20px 18px;
+      text-decoration: none;
+      color: var(--ink);
+      border-right: 1px solid var(--line);
+      border-top: 2px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .index-cell:nth-child(1) { --cell-c: var(--blue); }
+    .index-cell:nth-child(2) { --cell-c: var(--orange); }
+    .index-cell:nth-child(3) { --cell-c: var(--teal); }
+    .index-cell:nth-child(4) { --cell-c: var(--indigo); }
+    .index-cell:nth-child(5) { --cell-c: var(--orange); }
+
+    .index-cell:last-child { border-right: none; }
+    .index-cell:hover {
+      background: var(--surface);
+      border-top-color: var(--cell-c);
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cell-c);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .index-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section.tinted {
+      background: var(--surface);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      font-size: 16.5px;
+      color: var(--ink-sec);
+    }
+
+    /* Timeline Bar (7 stages) */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .tl-btn {
+      text-align: left;
+      background: #ffffff;
+      border: none;
+      border-right: 1px solid var(--line);
+      border-top: 3px solid transparent;
+      padding: 12px 12px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      font-family: var(--font-sans);
+    }
+
+    .tl-btn:last-child { border-right: none; }
+    .tl-btn:hover { background: var(--surface); }
+
+    .tl-btn.active {
+      background: var(--blue-soft);
+      border-top-color: var(--blue);
+    }
+
+    .tl-era {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tl-btn.active .tl-era {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .tl-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      display: block;
+    }
+
+    /* Stage & Simulator */
+    .stage {
+      display: grid;
+      grid-template-columns: 1.38fr 0.82fr;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .viewport {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .viewport.dark-screen {
+      background: #0d1117;
+    }
+
+    .viewport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .dark-screen .viewport-bar {
+      background: #141922;
+      border-bottom-color: #262e3d;
+      color: #d1d5db;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .dark-screen .bar-label { color: #9ca3af; }
+
+    .seg-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-sec);
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: var(--font-sans);
+    }
+
+    .seg-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+    .seg-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .dark-screen .seg-btn {
+      border-color: #2e384b;
+      color: #b4bccb;
+    }
+
+    .dark-screen .seg-btn:hover {
+      border-color: #6b778d;
+      color: #ffffff;
+    }
+
+    .dark-screen .seg-btn.active {
+      background: var(--section-accent);
+      border-color: var(--section-accent);
+      color: #ffffff;
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .viewport-foot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+    }
+
+    .dark-screen .viewport-foot {
+      background: #121720;
+      border-top-color: #262e3d;
+      color: #8b95a7;
+    }
+
+    /* Side Inspector */
+    .side-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      background: #ffffff;
+    }
+
+    .meta-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--section-accent);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .side-panel h3 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .kv-list { border-top: 1px solid var(--line); }
+
+    .kv-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kv-key {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .kv-val {
+      font-size: 14px;
+      color: var(--ink-sec);
+      line-height: 1.5;
+    }
+
+    .note-strip {
+      background: var(--surface);
+      border-left: 2px solid var(--ink);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--ink-sec);
+    }
+
+    .note-strip.alert {
+      border-left-color: var(--section-accent);
+      background: var(--section-soft);
+      color: var(--ink);
+    }
+
+    /* Editorial Grids */
+    .cols-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      margin-top: 32px;
+    }
+
+    .col-item {
+      padding: 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .col-item:last-child { border-right: none; }
+
+    .col-item .code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--section-accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .col-item h3 {
+      font-size: 16.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .col-item p {
+      font-size: 14px;
+      color: var(--ink-sec);
+    }
+
+    .rule-1 { border-top: 2px solid var(--blue); }
+    .rule-1 .code { color: var(--blue); }
+    .rule-2 { border-top: 2px solid var(--orange); }
+    .rule-2 .code { color: var(--orange); }
+    .rule-3 { border-top: 2px solid var(--teal); }
+    .rule-3 .code { color: var(--teal); }
+    .rule-4 { border-top: 2px solid var(--indigo); }
+    .rule-4 .code { color: var(--indigo); }
+
+    /* Table */
+    .table-box {
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--surface);
+      font-weight: 600;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--ink-sec); }
+    td strong { color: var(--ink); font-weight: 600; }
+
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    .status-line:last-child { border-bottom: none; }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-ok { background: var(--green-soft); color: var(--green); }
+    .pill-mid { background: var(--amber-soft); color: var(--amber); }
+    .pill-bad { background: var(--red-soft); color: var(--red); }
+
+    /* Sources */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .source-card {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      font-size: 14px;
+      color: var(--ink-sec);
+    }
+
+    .source-card strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .source-card a {
+      color: var(--blue);
+      text-decoration: none;
+      word-break: break-all;
+      font-size: 13px;
+    }
+
+    .source-card a:hover { text-decoration: underline; }
+
+    .footer {
+      padding: 36px 0 48px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-top,
+      .section-header,
+      .stage,
+      .cols-4,
+      .sources-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-rail {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .viewport {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .col-item {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .col-item:last-child { border-bottom: none; }
+
+      .index-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .index-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-square">03</span>
+        <span>Эволюция конструкции</span>
+      </a>
+      <nav class="nav" aria-label="Разделы проекта">
+        <a href="#block1">Таймлайн (7 этапов)</a>
+        <a href="#block2">Воспламенение</a>
+        <a href="#block3">Автоматика</a>
+        <a href="#block4">Предохранители</a>
+        <a href="#block5">Матрица этапов</a>
+        <a href="#sources">Источники</a>
+      </nav>
+      <span class="course-tag">Трек 03 · Безопасное обращение</span>
+    </div>
+    <div class="progress-bar" id="progressBar"></div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Курс «Защита и действия человека в условиях ЧС» · Трек 03</span>
+        <div class="hero-top">
+          <h1>Эволюция конструкции: от фитильного замка к многоуровневой безопасности</h1>
+          <div class="hero-copy">
+            <p>
+              За шесть столетий инженерная мысль прошла путь от открытого тлеющего фитиля и пороховой полки до
+              герметичных унитарных патронов, сбалансированной автоматики и пассивной блокировки ударника.
+              Разберите семь ключевых этапов на интерактивных схемах ниже.
+            </p>
+            <div class="hero-actions">
+              <a href="#block1" class="btn btn-primary">Изучить таймлайн (7 этапов)</a>
+              <a href="#block4" class="btn btn-outline">Механизмы безопасности</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-strip">
+          <a href="#block1" class="index-cell">
+            <span class="index-num">01</span>
+            <span class="index-title">7 исторических этапов (XV–XXI вв.)</span>
+          </a>
+          <a href="#block2" class="index-cell">
+            <span class="index-num">02</span>
+            <span class="index-title">Воспламенение и герметичность</span>
+          </a>
+          <a href="#block3" class="index-cell">
+            <span class="index-num">03</span>
+            <span class="index-title">Принципы работы автоматики</span>
+          </a>
+          <a href="#block4" class="index-cell">
+            <span class="index-num">04</span>
+            <span class="index-title">Предохранители и 4 правила</span>
+          </a>
+          <a href="#block5" class="index-cell">
+            <span class="index-num">05</span>
+            <span class="index-title">Сводная матрица эволюции</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 1: 7-stage Interactive Timeline -->
+    <section id="block1" class="section tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 · Хронология инженерных решений</span>
+            <h2>Семь поколений механизмов: от серпентина до полимерного модуля</h2>
+          </div>
+          <p class="section-lead">
+            Каждый исторический переход решал две задачи: повысить надёжность срабатывания в сложных условиях и
+            снизить риск случайного выстрела при переноске и обслуживании. Выбирайте этап на ленте времени.
+          </p>
+        </div>
+
+        <div class="timeline-rail" id="timelineRail"></div>
+
+        <div class="stage">
+          <div class="viewport">
+            <div class="viewport-bar">
+              <div class="bar-group">
+                <span class="bar-label">Навигация</span>
+                <button class="seg-btn" id="prevStageBtn" type="button">Предыдущий этап</button>
+                <button class="seg-btn active" id="playCycleBtn" type="button">Цикл: ВКЛ</button>
+                <button class="seg-btn" id="nextStageBtn" type="button">Следующий этап</button>
+              </div>
+              <span class="bar-label" id="stageCounter">ЭТАП 01 / 07</span>
+            </div>
+            <div class="canvas-box">
+              <canvas id="timelineCanvas" aria-label="Интерактивная кинематическая схема исторического этапа"></canvas>
+            </div>
+            <div class="viewport-foot">
+              <span id="stageFootLeft">Принцип: механическое опускание фитиля к пороховой полке</span>
+              <span id="stageFootRight">XV–XVI вв.</span>
+            </div>
+          </div>
+
+          <div class="side-panel" id="stageInspector"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2: Ignition & Weather Sealing Simulator -->
+    <section id="block2" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 · Физика воспламенения</span>
+            <h2>Почему открытая пороховая полка сменилась герметичной гильзой</h2>
+          </div>
+          <p class="section-lead">
+            На протяжении трёх веков главным слабым местом оставался контакт затравочного пороха с внешней средой.
+            Смоделируйте работу четырёх систем воспламенения при разной погоде и во время переноски.
+          </p>
+        </div>
+
+        <div class="stage">
+          <div class="viewport dark-screen">
+            <div class="viewport-bar">
+              <div class="bar-group">
+                <span class="bar-label">Система</span>
+                <button class="seg-btn active" data-ign="match" type="button">Фитиль</button>
+                <button class="seg-btn" data-ign="flint" type="button">Кремень</button>
+                <button class="seg-btn" data-ign="cap" type="button">Капсюль</button>
+                <button class="seg-btn" data-ign="cart" type="button">Унитарный патрон</button>
+              </div>
+              <div class="bar-group">
+                <span class="bar-label">Условия</span>
+                <button class="seg-btn active" data-wth="dry" type="button">Сухо</button>
+                <button class="seg-btn" data-wth="rain" type="button">Дождь и ветер</button>
+                <button class="seg-btn" data-wth="carry" type="button">Переноска / тряска</button>
+              </div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="ignCanvas" aria-label="Симулятор узла воспламенения"></canvas>
+            </div>
+            <div class="viewport-foot">
+              <span id="ignHintLeft">Узел: серпентин, тлеющий фитиль, открытая полка</span>
+              <span id="ignHintRight">Эпоха: XV–XVI вв.</span>
+            </div>
+          </div>
+
+          <div class="side-panel" id="ignInspector"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: Action & Automation -->
+    <section id="block3" class="section tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 · Механика запирания и автоматики</span>
+            <h2>Как энергия выстрела заменила ручную перезарядку</h2>
+          </div>
+          <p class="section-lead">
+            Появление бездымного пороха (1884) и металлической гильзы позволило использовать часть энергии газов для
+            работы затвора. Важнейшим элементом стал разобщитель, ограничивающий темп в самозарядном режиме.
+          </p>
+        </div>
+
+        <div class="stage">
+          <div class="viewport dark-screen">
+            <div class="viewport-bar">
+              <div class="bar-group">
+                <span class="bar-label">Схема</span>
+                <button class="seg-btn active" data-act="bolt" type="button">Ручной затвор</button>
+                <button class="seg-btn" data-act="blowback" type="button">Свободный затвор</button>
+                <button class="seg-btn" data-act="gas" type="button">Отвод газов</button>
+              </div>
+              <div class="bar-group">
+                <button class="seg-btn active" id="actAnimBtn" type="button">Цикл работы: ВКЛ</button>
+              </div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="actCanvas" aria-label="Кинематическая схема работы затвора"></canvas>
+            </div>
+            <div class="viewport-foot">
+              <span id="actHintLeft">Продольно-скользящий затвор с жёстким запиранием</span>
+              <span id="actHintRight">Энергия цикла: мускульная сила</span>
+            </div>
+          </div>
+
+          <div class="side-panel" id="actInspector"></div>
+        </div>
+
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Схема механизма</th>
+                <th>Источник энергии перезарядки</th>
+                <th>Запирание канала ствола</th>
+                <th>Конструктивные особенности и безопасность</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Продольно-скользящий затвор</strong></td>
+                <td>Ручное действие пользователя (поворот и отвод рукояти)</td>
+                <td>Жёсткое (боевые упоры в пазах ствольной коробки)</td>
+                <td>Максимальная простота контроля состояния патронника; отсутствие автоматического досылания после выстрела.</td>
+              </tr>
+              <tr>
+                <td><strong>Свободный затвор</strong></td>
+                <td>Давление пороховых газов на дно гильзы без жёсткого сцепления</td>
+                <td>Инерционное (масса затвора и жёсткость возвратной пружины)</td>
+                <td>Минимум деталей, применим только к малоимпульсным патронам; требует контроля массы затвора.</td>
+              </tr>
+              <tr>
+                <td><strong>Короткий ход ствола</strong></td>
+                <td>Энергия отдачи сцеплённых ствола и затвора на малом участке хода</td>
+                <td>Жёсткое на момент пикового давления (перекос, серьга или поворот)</td>
+                <td>Компактная схема для короткоствольных систем, снижающая нагрузку на рамку.</td>
+              </tr>
+              <tr>
+                <td><strong>Отвод пороховых газов</strong></td>
+                <td>Часть газов отводится через отверстие в стенке ствола на газовый поршень</td>
+                <td>Жёсткое (поворотный затвор или перекос перед началом отката)</td>
+                <td>Высокая надёжность при загрязнении и в широком диапазоне температур за счёт запаса энергии привода.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: Safeties & Culture of Safe Handling -->
+    <section id="block4" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 · Системы защиты и культура обращения</span>
+            <h2>От первого полувзвода до автоматической блокировки ударника</h2>
+          </div>
+          <p class="section-lead">
+            Механические предохранители прошли путь от примитивного выреза на курке до многоуровневых пассивных
+            блокировок, не дающих ударнику сдвинуться при ударе или падении. Но ключевой элемент безопасности —
+            всегда человек.
+          </p>
+        </div>
+
+        <div class="stage">
+          <div class="viewport dark-screen">
+            <div class="viewport-bar">
+              <div class="bar-group">
+                <span class="bar-label">Поколение защиты</span>
+                <button class="seg-btn active" data-saf="half" type="button">Полувзвод (XVII в.)</button>
+                <button class="seg-btn" data-saf="flag" type="button">Флажковый (XIX в.)</button>
+                <button class="seg-btn" data-saf="auto" type="button">Блок ударника (XXI в.)</button>
+              </div>
+              <div class="bar-group">
+                <button class="seg-btn" id="dropTestBtn" type="button">Моделировать удар / падение</button>
+              </div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="safCanvas" aria-label="Симулятор работы предохранительного механизма"></canvas>
+            </div>
+            <div class="viewport-foot">
+              <span id="safHintLeft">Узел: предохранительный взвод (half-cock)</span>
+              <span id="safHintRight">Состояние: штатная фиксация</span>
+            </div>
+          </div>
+
+          <div class="side-panel" id="safInspector"></div>
+        </div>
+
+        <div class="cols-4">
+          <div class="col-item rule-1">
+            <span class="code">ПРАВИЛО 01</span>
+            <h3>Относиться как к заряженному</h3>
+            <p>Любой образец считается заряженным до личной визуальной и тактильной проверки патронника и магазина.</p>
+          </div>
+          <div class="col-item rule-2">
+            <span class="code">ПРАВИЛО 02</span>
+            <h3>Контроль направления</h3>
+            <p>Ствол всегда направлен в безопасный сектор; траектория не пересекает людей или уязвимые объекты.</p>
+          </div>
+          <div class="col-item rule-3">
+            <span class="code">ПРАВИЛО 03</span>
+            <h3>Палец вне спуска</h3>
+            <p>Указательный палец располагается вдоль рамки/коробки вне спусковой скобы до момента осознанного действия.</p>
+          </div>
+          <div class="col-item rule-4">
+            <span class="code">ПРАВИЛО 04</span>
+            <h3>Идентификация пространства</h3>
+            <p>Перед любыми учебными или контрольными действиями оценивается сам объект и пространство за ним.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: Summary Matrix of 7 Stages -->
+    <section id="block5" class="section tinted">
+      <div class="wrap">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div>
+            <span class="eyebrow">05 · Сводная матрица (7 этапов)</span>
+            <h2>Итоги шести веков инженерного развития</h2>
+          </div>
+          <p class="section-lead">
+            Сравнительная карта ключевых технологических сдвигов: как менялись материалы, принцип воспламенения,
+            скорость обслуживания и встроенные барьеры безопасности.
+          </p>
+        </div>
+
+        <div class="table-box" style="margin-top: 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Этап и период</th>
+                <th>Конструктивный прорыв</th>
+                <th>Главная уязвимость эпохи</th>
+                <th>Вклад в безопасность конструкции</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>01. XV–XVI вв.</strong><br />Фитильный замок</td>
+                <td>Механический рычаг-серпентин освободил обе руки для удержания</td>
+                <td>Открытый тлеющий фитиль гас в дождь и мог воспламенить порох при переноске</td>
+                <td>Первое разделение процесса удержания корпуса и подачи огня</td>
+              </tr>
+              <tr>
+                <td><strong>02. XVI–XVIII вв.</strong><br />Колесцовый и кремнёвый</td>
+                <td>Искровое воспламенение, отказ от постоянного открытого огня</td>
+                <td>Порох на внешней полке отсыревал; затяжные выстрелы из-за задержки искры</td>
+                <td>Появление предохранительного взвода (half-cock) для перехвата курка</td>
+              </tr>
+              <tr>
+                <td><strong>03. 1807–1830-е</strong><br />Капсюльный замок</td>
+                <td>Ударный состав в закрытом медном колпачке на брандтрубке</td>
+                <td>Сохранялось дульное заряжание (риск двойного заряда при спешке)</td>
+                <td>Исключена открытая пороховая полка, резко выросла предсказуемость срабатывания</td>
+              </tr>
+              <tr>
+                <td><strong>04. 1840–1870-е</strong><br />Унитарный патрон и казнозарядность</td>
+                <td>Пуля, заряд и капсюль объединены в металлической гильзе с обтюрацией газов</td>
+                <td>Ранние бумажные гильзы не обеспечивали герметичности в затворе</td>
+                <td>Заряжание с казны исключило работу у дульного среза и двойное заряжание</td>
+              </tr>
+              <tr>
+                <td><strong>05. 1884–1890-е</strong><br />Бездымный порох и магазин</td>
+                <td>Нитроцеллюлозные пороха и коробчатые магазины с пачечным/обойменным питанием</td>
+                <td>Возросшие давления потребовали высокопрочных легированных сталей</td>
+                <td>Флажковые механические предохранители жёстко блокировали затвор и ударник</td>
+              </tr>
+              <tr>
+                <td><strong>06. XX в.</strong><br />Автоматика и разобщитель</td>
+                <td>Использование отдачи и отвода газов для полного цикла перезарядки</td>
+                <td>Сложность кинематики и требования к чистоте газоотводных узлов</td>
+                <td>Разобщитель и автоспуск исключили выстрел при незапертом затворе</td>
+              </tr>
+              <tr>
+                <td><strong>07. XXI в.</strong><br />Полимеры и пассивная защита</td>
+                <td>Армированные полимеры, модульность, стандартизированные интерфейсы (MIL-STD-1913)</td>
+                <td>Ошибки человеческого фактора остаются главной причиной инцидентов</td>
+                <td>Автоматическая блокировка ударника, индикатор патрона в патроннике, drop-safety</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section id="sources" class="section" style="border-bottom: none; padding-bottom: 48px;">
+      <div class="wrap">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <div>
+            <span class="eyebrow">Библиография и стандарты</span>
+            <h2>Использованные источники</h2>
+          </div>
+          <p class="section-lead">
+            Историческая хронология, терминология узлов, кинематические схемы и принципы безопасности проверены по
+            действующим государственным стандартам и классическим трудам по истории техники.
+          </p>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-card">
+            <strong>1. ГОСТ 28653-2018 «Оружие стрелковое. Термины и определения»</strong>
+            Межгосударственный стандарт (введён в действие в РФ с 01.07.2019). Официальная классификация систем, механизмов запирания, ударно-спусковых и предохранительных узлов.
+          </div>
+          <div class="source-card">
+            <strong>2. Фёдоров В. Г. «Эволюция стрелкового оружия» (в 2 ч.)</strong>
+            Фундаментальный труд по развитию систем воспламенения, казнозарядных затворов, магазинных и автоматических схем (М.: Воениздат).
+          </div>
+          <div class="source-card">
+            <strong>3. Маркевич В. Е. «Ручное огнестрельное оружие»</strong>
+            Классическая энциклопедия по типологии фитильных, колесцовых, кремнёвых, капсюльных замков и эволюции патрона (СПб.: Полигон).
+          </div>
+          <div class="source-card">
+            <strong>4. Бабак Ф. К. «Основы стрелкового оружия»</strong>
+            Учебное издание по устройству затворов, систем автоматики (свободный затвор, короткий ход ствола, газоотвод) и предохранителей.
+          </div>
+          <div class="source-card">
+            <strong>5. Федеральный закон от 13.12.1996 № 150-ФЗ «Об оружии»</strong>
+            Правовые основы безопасного обращения, хранения, контроля технического состояния и конструктивных ограничений.
+          </div>
+          <div class="source-card">
+            <strong>6. Материалы курса «Защита и действия человека в условиях ЧС»</strong>
+            Университет ИТМО, Трек 03 «Безопасное обращение с оружием»: базовые правила и профилактика инцидентов.
+          </div>
+        </div>
+
+        <div class="footer">
+          <span>Курс «Защита и действия человека в условиях чрезвычайных ситуаций» · Трек 03. Безопасное обращение с оружием</span>
+          <span>Университет ИТМО</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Scroll progress & nav highlight
+    const progressBar = document.getElementById("progressBar");
+    const navLinks = Array.from(document.querySelectorAll(".nav a"));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      progressBar.style.width = pct.toFixed(1) + "%";
+      let cur = "";
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top <= 140) cur = s.id;
+      }
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+    }, { passive: true });
+
+    function fitCanvas(canvas) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(320, Math.round(rect.width));
+      const h = Math.max(200, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    // =========================================================
+    // BLOCK 1: 7-Stage Interactive Timeline & Mechanism Canvas
+    // =========================================================
+    const stages = [
+      {
+        code: "01", era: "XV–XVI вв.", short: "Фитильный замок",
+        title: "Фитильный замок (Matchlock)",
+        task: "Освободить обе руки стрелка для удержания тяжёлого ствола и прицеливания.",
+        solution: "Шарнирный рычаг (серпентин) с зажатым тлеющим фитилём опускается при нажатии на спуск к открытой пороховой полке.",
+        safety: "Минимальная: постоянный открытый огонь рядом с пороховницей создаёт риск подрыва на марше.",
+        foot: "Серпентин опускает тлеющий фитиль на затравочную полку"
+      },
+      {
+        code: "02", era: "XVI–XVIII вв.", short: "Кремнёвый замок",
+        title: "Колесцовый и ударно-кремнёвый замки",
+        task: "Отказаться от постоянного тления фитиля и скрыть демаскирующий свет.",
+        solution: "Пружинный курок бьёт кремнём по стальной крышке-огниву, высекая сноп искр в момент нажатия спуска.",
+        safety: "Появляется предохранительный полувзвод (half-cock) — первый механический упор курка.",
+        foot: "Кремень высекает искру об огниво, открывая полку"
+      },
+      {
+        code: "03", era: "1807–1830-е", short: "Капсюльный замок",
+        title: "Ударно-капсюльный замок",
+        task: "Устранить зависимость воспламенения от дождя, ветра и затяжных выстрелов.",
+        solution: "Вместо пороховой полки применена брандтрубка с медным колпачком (капсюлем) на основе ударного состава.",
+        safety: "Исчезла открытая затравка; при этом дульное заряжание ещё не исключало двойной засыпки пороха.",
+        foot: "Курок бьёт по закрытому колпачку на брандтрубке"
+      },
+      {
+        code: "04", era: "1840–1870-е", short: "Унитарный патрон",
+        title: "Унитарный патрон и казнозарядный затвор",
+        task: "Ускорить заряжание и герметично изолировать заряд от внешней среды.",
+        solution: "Пуля, порох и капсюль объединены в металлической гильзе; затвор запирает ствол с казённой части и расширяет гильзу (обтюрация).",
+        safety: "Заряжание с казны исключило работу у дульного среза и двойное заряжание ствола.",
+        foot: "Единая гильза досылается в патронник и запирается затвором"
+      },
+      {
+        code: "05", era: "1884–1890-е", short: "Бездымный порох",
+        title: "Бездымный порох и магазинная подача",
+        task: "Снизить нагар, убрать дымовую завесу и обеспечить многозарядность.",
+        solution: "Нитроцеллюлозный порох втрое повысил энергетику, а серединный коробчатый магазин ускорил подачу патронов.",
+        safety: "Внедрены трёхпозиционные флажковые предохранители, жёстко блокирующие ударник и рукоять затвора.",
+        foot: "Подача из коробчатого магазина + флажковый предохранитель"
+      },
+      {
+        code: "06", era: "XX век", short: "Автоматика",
+        title: "Автоматика: отдача и отвод газов",
+        task: "Автоматизировать цикл извлечения гильзы, взведения ударника и досылания.",
+        solution: "Часть энергии газов отводится через газовую трубку на поршень (или используется откат свободного затвора).",
+        safety: "Разобщитель перехватывает курок после одного нажатия; затвор не допускает накола до полного запирания.",
+        foot: "Газовый поршень отводит затворную раму, сжимая возвратную пружину"
+      },
+      {
+        code: "07", era: "XXI век", short: "Пассивная защита",
+        title: "Полимеры и многоуровневая безопасность",
+        task: "Снизить массу конструкции, повысить коррозионную стойкость и исключить случайный выстрел при падении.",
+        solution: "Армированные полимерные рамки, модульные планки крепления, индикаторы наличия патрона в патроннике.",
+        safety: "Автоматическая блокировка ударника (drop-safety) снимается только при полном ходе спускового крючка.",
+        foot: "Ударник механически перекрыт штифтом до выжима спуска"
+      }
+    ];
+
+    let curStage = 0, stageCycle = true;
+    const timelineRail = document.getElementById("timelineRail");
+    const stageInspector = document.getElementById("stageInspector");
+    const stageCounter = document.getElementById("stageCounter");
+    const stageFootLeft = document.getElementById("stageFootLeft");
+    const stageFootRight = document.getElementById("stageFootRight");
+    const timelineCanvas = document.getElementById("timelineCanvas");
+
+    function renderStageUI() {
+      const s = stages[curStage];
+      timelineRail.innerHTML = stages.map((st, idx) => `
+        <button type="button" class="tl-btn ${idx === curStage ? "active" : ""}" data-st="${idx}">
+          <span class="tl-era">${st.code} · ${st.era}</span>
+          <span class="tl-name">${st.short}</span>
+        </button>
+      `).join("");
+
+      timelineRail.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          curStage = Number(btn.dataset.st);
+          renderStageUI();
+        });
+      });
+
+      stageCounter.textContent = `ЭТАП ${s.code} / 07`;
+      stageFootLeft.textContent = s.foot;
+      stageFootRight.textContent = s.era;
+
+      stageInspector.innerHTML = `
+        <div>
+          <span class="meta-kicker">Этап ${s.code} · ${s.era}</span>
+          <h3>${s.title}</h3>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span class="kv-key">Инженерная задача</span>
+              <div class="kv-val">${s.task}</div>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Конструктивное решение</span>
+              <div class="kv-val">${s.solution}</div>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Влияние на безопасность</span>
+              <div class="kv-val">${s.safety}</div>
+            </div>
+          </div>
+        </div>
+        <div class="note-strip">
+          Историческая логика развития: каждое усложнение механики снижало зависимость от погоды и уменьшало
+          вероятность непреднамеренного срабатывания.
+        </div>
+      `;
+    }
+
+    document.getElementById("prevStageBtn").addEventListener("click", () => {
+      curStage = (curStage - 1 + stages.length) % stages.length;
+      renderStageUI();
+    });
+    document.getElementById("nextStageBtn").addEventListener("click", () => {
+      curStage = (curStage + 1) % stages.length;
+      renderStageUI();
+    });
+    const playCycleBtn = document.getElementById("playCycleBtn");
+    playCycleBtn.addEventListener("click", () => {
+      stageCycle = !stageCycle;
+      playCycleBtn.classList.toggle("active", stageCycle);
+      playCycleBtn.textContent = "Цикл: " + (stageCycle ? "ВКЛ" : "ПАУЗА");
+    });
+    renderStageUI();
+
+    function renderTimelineCanvas(t) {
+      const { ctx, w, h } = fitCanvas(timelineCanvas);
+      ctx.clearRect(0, 0, w, h);
+
+      // Studio CAD grid
+      ctx.strokeStyle = "rgba(12, 14, 18, 0.05)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      const phase = stageCycle ? (Math.sin(t * 0.0028) * 0.5 + 0.5) : 0.35;
+      const cx = w * 0.5, cy = h * 0.52;
+
+      // Common schematic barrel cross-section
+      ctx.fillStyle = "#1e2430";
+      ctx.fillRect(cx - 170, cy - 32, 340, 18);
+      ctx.fillStyle = "#f7f6f2";
+      ctx.fillRect(cx - 170, cy - 26, 340, 6);
+      ctx.strokeStyle = "#0c0e12";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(cx - 170, cy - 32, 340, 18);
+
+      ctx.fillStyle = "#6e7687";
+      ctx.font = "600 10.5px Consolas, monospace";
+      ctx.fillText("КАНАЛ СТВОЛА", cx - 166, cy - 40);
+
+      if (curStage === 0) {
+        // Matchlock: pan + rotating serpentine arm + glowing coal
+        ctx.fillStyle = "#434a59";
+        ctx.fillRect(cx + 20, cy - 14, 34, 10);
+        ctx.fillStyle = "#d95d16";
+        ctx.fillRect(cx + 25, cy - 19, 24, 5);
+        ctx.fillStyle = "#0c0e12";
+        ctx.fillText("ПОЛКА С ПОРОХОМ", cx + 10, cy + 12);
+
+        ctx.save();
+        ctx.translate(cx - 40, cy + 36);
+        ctx.rotate(-0.65 + phase * 0.65);
+        ctx.strokeStyle = "#0052ff";
+        ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(78, -50); ctx.stroke();
+        // Glowing match tip
+        ctx.fillStyle = "#d95d16";
+        ctx.beginPath(); ctx.arc(82, -52, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = "#0052ff";
+        ctx.fillText("СЕРПЕНТИН + ФИТИЛЬ", cx - 110, cy + 72);
+      } else if (curStage === 1) {
+        // Flintlock: hammer with flint + frizzen L-plate
+        const fOpen = phase > 0.6 ? (phase - 0.6) * 2.2 : 0;
+        // Pan
+        ctx.fillStyle = "#434a59"; ctx.fillRect(cx + 15, cy - 14, 32, 10);
+        // Frizzen pivoting
+        ctx.save();
+        ctx.translate(cx + 48, cy - 14);
+        ctx.rotate(-fOpen);
+        ctx.fillStyle = "#0b7a65";
+        ctx.fillRect(-32, -32, 8, 32);
+        ctx.fillRect(-32, -6, 32, 6);
+        ctx.restore();
+        // Hammer swinging forward
+        ctx.save();
+        ctx.translate(cx - 48, cy + 28);
+        ctx.rotate(-0.8 + phase * 0.9);
+        ctx.strokeStyle = "#0052ff"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(54, -44); ctx.stroke();
+        ctx.fillStyle = "#d95d16"; ctx.fillRect(48, -52, 14, 10);
+        ctx.restore();
+        if (phase > 0.62 && phase < 0.88) {
+          ctx.fillStyle = "#d95d16";
+          for (let i = 0; i < 6; i++) {
+            ctx.beginPath();
+            ctx.arc(cx + 24 + (i * 5), cy - 22 - (i % 3) * 6, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.fillStyle = "#0c0e12";
+        ctx.fillText("КУРОК С КРЕМНЁМ + ОГНИВО", cx - 80, cy + 72);
+      } else if (curStage === 2) {
+        // Percussion cap: nipple + copper cap + hammer
+        ctx.fillStyle = "#434a59";
+        ctx.fillRect(cx + 14, cy - 52, 14, 20);
+        ctx.fillStyle = "#d95d16";
+        ctx.fillRect(cx + 12, cy - 58, 18, 9);
+        ctx.fillStyle = "#0c0e12";
+        ctx.fillText("КАПСЮЛЬ", cx + 38, cy - 48);
+
+        ctx.save();
+        ctx.translate(cx - 38, cy - 8);
+        ctx.rotate(-0.7 + phase * 0.72);
+        ctx.strokeStyle = "#0052ff"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(48, -42); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = "#0b7a65";
+        ctx.fillText("ЗАКРЫТАЯ БРАНДТРУБКА (ЗАЩИТА ОТ СЫРОСТИ)", cx - 140, cy + 62);
+      } else if (curStage === 3) {
+        // Breech-loading cartridge + sliding bolt
+        const slide = (1 - phase) * 55;
+        // Cartridge inside chamber
+        ctx.fillStyle = "#d95d16";
+        ctx.fillRect(cx - 60, cy - 29, 52, 12);
+        ctx.fillStyle = "#b45309";
+        ctx.beginPath(); ctx.moveTo(cx - 8, cy - 29); ctx.lineTo(cx + 10, cy - 23); ctx.lineTo(cx - 8, cy - 17); ctx.fill();
+        // Bolt body
+        ctx.fillStyle = "#0052ff";
+        ctx.fillRect(cx - 142 - slide, cy - 30, 78, 14);
+        ctx.fillRect(cx - 120 - slide, cy - 44, 12, 14);
+        ctx.fillStyle = "#0c0e12";
+        ctx.fillText("УНИТАРНЫЙ ПАТРОН", cx - 60, cy + 12);
+        ctx.fillStyle = "#0052ff";
+        ctx.fillText("ПРОДОЛЬНО-СКОЛЬЗЯЩИЙ ЗАТВОР", cx - 168, cy + 56);
+      } else if (curStage === 4) {
+        // Magazine + smokeless cartridge stack + safety flag
+        ctx.strokeStyle = "#0c0e12"; ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx - 72, cy - 14, 58, 78);
+        for (let i = 0; i < 4; i++) {
+          ctx.fillStyle = "#d95d16";
+          ctx.fillRect(cx - 66, cy - 4 + i * 14, 42, 9);
+        }
+        // Bolt + 3-position flag safety
+        ctx.fillStyle = "#0052ff";
+        ctx.fillRect(cx - 135, cy - 30, 62, 14);
+        ctx.save();
+        ctx.translate(cx - 135, cy - 24);
+        ctx.rotate(-0.4 + phase * 0.8);
+        ctx.fillStyle = "#4338ca";
+        ctx.fillRect(-16, -4, 16, 8);
+        ctx.restore();
+        ctx.fillStyle = "#0c0e12";
+        ctx.fillText("МАГАЗИН + ФЛАЖКОВЫЙ ПРЕДОХРАНИТЕЛЬ", cx - 125, cy + 88);
+      } else if (curStage === 5) {
+        // Gas-operated piston + bolt carrier
+        const recoil = Math.sin(phase * Math.PI) * 58;
+        // Gas tube above barrel
+        ctx.strokeStyle = "#0b7a65"; ctx.lineWidth = 2;
+        ctx.strokeRect(cx - 60, cy - 58, 175, 14);
+        // Gas port
+        ctx.fillStyle = "#d95d16"; ctx.fillRect(cx + 95, cy - 44, 6, 12);
+        // Piston & carrier
+        ctx.fillStyle = "#0b7a65";
+        ctx.fillRect(cx + 20 - recoil, cy - 55, 68, 8);
+        ctx.fillStyle = "#0052ff";
+        ctx.fillRect(cx - 70 - recoil, cy - 55, 90, 41);
+        ctx.fillStyle = "#0c0e12";
+        ctx.fillText("ГАЗООТВОДНЫЙ ПОРШЕНЬ + ЗАТВОРНАЯ РАМА", cx - 140, cy + 56);
+      } else {
+        // Polymer frame + passive firing pin block
+        ctx.fillStyle = "#eceae3";
+        ctx.fillRect(cx - 150, cy - 14, 240, 34);
+        ctx.strokeStyle = "#434a59";
+        ctx.strokeRect(cx - 150, cy - 14, 240, 34);
+        // Firing pin
+        const pinClear = phase > 0.7;
+        ctx.fillStyle = "#0052ff";
+        ctx.fillRect(cx - 120 + (pinClear ? 18 : 0), cy - 26, 62, 6);
+        // Passive block pin
+        ctx.fillStyle = pinClear ? "#0a7f5a" : "#4338ca";
+        ctx.fillRect(cx - 72, cy - (pinClear ? 44 : 29), 12, 22);
+        ctx.fillStyle = "#0c0e12";
+        ctx.fillText(pinClear ? "БЛОК СНЯТ ПРИ ПОЛНОМ ВЫЖИМЕ СПУСКА" : "УДАРНИК МЕХАНИЧЕСКИ ЗАБЛОКИРОВАН", cx - 140, cy + 58);
+      }
+    }
+
+    // =========================================================
+    // BLOCK 2: Ignition & Weather Simulator
+    // =========================================================
+    const ignCanvas = document.getElementById("ignCanvas");
+    const ignInspector = document.getElementById("ignInspector");
+    const ignHintLeft = document.getElementById("ignHintLeft");
+    const ignHintRight = document.getElementById("ignHintRight");
+    let ignMode = "match", wthMode = "dry";
+
+    const ignMeta = {
+      match: {
+        title: "Фитильный узел (XV–XVI вв.)",
+        era: "XV–XVI вв.",
+        hint: "Открытый тлеющий фитиль + полка с порохом",
+        notes: {
+          dry: ["Штатная работа, но малая скорость срабатывания и дымный след.", "pill-mid", "Условно надёжен"],
+          rain: ["Отказ: дождь и ветер гасят фитиль и заливают открытый порох на полке.", "pill-bad", "Отказ в непогоду"],
+          carry: ["Опасно: тлеющий фитиль при встряске может воспламенить затравку.", "pill-bad", "Высокий риск"]
+        }
+      },
+      flint: {
+        title: "Ударно-кремнёвый замок (XVII–XVIII вв.)",
+        era: "XVII–XVIII вв.",
+        hint: "Кремень + стальное огниво + крышка полки",
+        notes: {
+          dry: ["Стабильное воспламенение, хотя заметна задержка между искрой и выстрелом.", "pill-ok", "Работоспособен"],
+          rain: ["Уязвим: влага проникает под крышку полки и смачивает затравочный заряд.", "pill-bad", "Осечки в сырость"],
+          carry: ["Предохранительный полувзвод фиксирует курок от случайного срыва.", "pill-mid", "Базовая защита"]
+        }
+      },
+      cap: {
+        title: "Капсюльный замок (XIX в.)",
+        era: "1807–1850-е",
+        hint: "Герметичный медный колпачок на брандтрубке",
+        notes: {
+          dry: ["Быстрое срабатывание без задержки воспламенения на полке.", "pill-ok", "Надёжен"],
+          rain: ["Медный капсюль защищён от дождя; осечки резко сократились.", "pill-ok", "Устойчив к влаге"],
+          carry: ["При снятом капсюле или положении полувзвода перенос безопасен.", "pill-ok", "Повышенная защита"]
+        }
+      },
+      cart: {
+        title: "Унитарный патрон (сер. XIX – XXI вв.)",
+        era: "XIX–XXI вв.",
+        hint: "Замкнутая металлическая гильза с внутренним капсюлем",
+        notes: {
+          dry: ["Полная обтюрация пороховых газов и быстрая замена боеприпаса.", "pill-ok", "Высокая надёжность"],
+          rain: ["Заряд изолирован внутри гильзы и патронника — не зависит от ветра и дождя.", "pill-ok", "Всепогодный"],
+          carry: ["Без накола капсюля ударником и при пустом патроннике риск сведён к нулю.", "pill-ok", "Максимальная защита"]
+        }
+      }
+    };
+
+    function updateIgnUI() {
+      const m = ignMeta[ignMode];
+      const [txt, cls, badge] = m.notes[wthMode];
+      ignHintLeft.textContent = m.hint;
+      ignHintRight.textContent = m.era;
+      ignInspector.innerHTML = `
+        <div>
+          <span class="meta-kicker">Узел воспламенения</span>
+          <h3>${m.title}</h3>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span class="kv-key">Оценка в выбранных условиях</span>
+              <div class="status-line" style="border:none; padding:4px 0 0;">
+                <span>Состояние системы</span>
+                <span class="pill ${cls}">${badge}</span>
+              </div>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Физический комментарий</span>
+              <div class="kv-val">${txt}</div>
+            </div>
+          </div>
+        </div>
+        <div class="note-strip alert">
+          Переход от открытой затравки к закрытой металлической гильзе решил одновременно задачу герметичности
+          и безопасности хранения заряда.
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("[data-ign]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-ign]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ignMode = btn.dataset.ign;
+        updateIgnUI();
+      });
+    });
+    document.querySelectorAll("[data-wth]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-wth]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        wthMode = btn.dataset.wth;
+        updateIgnUI();
+      });
+    });
+    updateIgnUI();
+
+    function renderIgnCanvas(t) {
+      const { ctx, w, h } = fitCanvas(ignCanvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const shake = wthMode === "carry" ? Math.sin(t * 0.018) * 5 : 0;
+      const cx = w * 0.5, cy = h * 0.55 + shake;
+
+      // Rain / wind particles
+      if (wthMode === "rain") {
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < 26; i++) {
+          const rx = ((i * 53 + t * 0.28) % w);
+          const ry = ((i * 37 + t * 0.45) % h);
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 8, ry + 18); ctx.stroke();
+        }
+      }
+
+      // Base chamber block
+      ctx.fillStyle = "#1f2937";
+      ctx.fillRect(cx - 150, cy - 26, 300, 32);
+      ctx.strokeStyle = "#4b5563"; ctx.strokeRect(cx - 150, cy - 26, 300, 32);
+
+      if (ignMode === "match") {
+        ctx.fillStyle = "#374151"; ctx.fillRect(cx + 20, cy + 6, 46, 12);
+        const fail = wthMode === "rain";
+        ctx.fillStyle = fail ? "#64748b" : "#f97316";
+        ctx.fillRect(cx + 26, cy, 34, 6);
+        // Match cord
+        ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(cx - 60, cy + 60); ctx.lineTo(cx + 28, cy + 2); ctx.stroke();
+        ctx.fillStyle = fail ? "#475569" : (wthMode === "carry" ? "#ef4444" : "#facc15");
+        ctx.beginPath(); ctx.arc(cx + 28, cy + 2, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = fail ? "#f87171" : "#fbbf24";
+        ctx.font = "600 11.5px Consolas, monospace";
+        ctx.fillText(fail ? "ЗАТУХАНИЕ ФИТИЛЯ И ОТСЫРЕВАНИЕ ПОЛКИ" : (wthMode === "carry" ? "ОПАСНОСТЬ ПОДРЫВА ОТ ТРЯСКИ" : "ОТКРЫТЫЙ ОГОНЬ"), 24, 34);
+      } else if (ignMode === "flint") {
+        ctx.fillStyle = "#374151"; ctx.fillRect(cx + 20, cy + 6, 44, 12);
+        ctx.fillStyle = wthMode === "rain" ? "#64748b" : "#fb923c";
+        ctx.fillRect(cx + 26, cy, 32, 6);
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(cx + 62, cy - 24, 10, 32);
+        ctx.fillStyle = wthMode === "rain" ? "#f87171" : "#a3e635";
+        ctx.font = "600 11.5px Consolas, monospace";
+        ctx.fillText(wthMode === "rain" ? "ВЛАГА ПОПАДАЕТ НА ЗАТРАВКУ" : "ИСКРОВОЙ ЗАМОК (ПОЛУВЗВОД АКТИВЕН)", 24, 34);
+      } else if (ignMode === "cap") {
+        ctx.fillStyle = "#4b5563"; ctx.fillRect(cx + 12, cy - 48, 16, 22);
+        ctx.fillStyle = "#f59e0b"; ctx.fillRect(cx + 9, cy - 56, 22, 10);
+        ctx.fillStyle = "#34d399"; ctx.font = "600 11.5px Consolas, monospace";
+        ctx.fillText("ГЕРМЕТИЧНЫЙ КОЛПАЧОК ЗАЩИЩАЕТ ЗАРЯД ОТ ВЛАГИ", 24, 34);
+      } else {
+        // Cartridge sealed inside chamber
+        ctx.fillStyle = "#f59e0b"; ctx.fillRect(cx - 76, cy - 22, 110, 24);
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath(); ctx.moveTo(cx + 34, cy - 22); ctx.lineTo(cx + 66, cy - 10); ctx.lineTo(cx + 34, cy + 2); ctx.fill();
+        ctx.fillStyle = "#ef4444"; ctx.fillRect(cx - 76, cy - 14, 6, 8);
+        ctx.fillStyle = "#34d399"; ctx.font = "600 11.5px Consolas, monospace";
+        ctx.fillText("ЗАМКНУТАЯ ГИЛЬЗА: ПОЛНАЯ ИЗОЛЯЦИЯ ОТ СРЕДЫ И ОБТЮРАЦИЯ", 24, 34);
+      }
+    }
+
+    // =========================================================
+    // BLOCK 3: Action & Automation Simulator
+    // =========================================================
+    const actCanvas = document.getElementById("actCanvas");
+    const actInspector = document.getElementById("actInspector");
+    const actHintLeft = document.getElementById("actHintLeft");
+    const actHintRight = document.getElementById("actHintRight");
+    let actMode = "bolt", actAnim = true;
+
+    const actMeta = {
+      bolt: {
+        title: "Продольно-скользящий ручной затвор",
+        hintL: "Ручной поворот рукояти и жёсткое запирание",
+        hintR: "Энергия цикла: мускульная сила",
+        how: "Боевые упоры поворачиваются и входят в пазы ствольной коробки. После выстрела затвор остаётся закрытым до действия пользователя.",
+        safety: "Высокий контроль состояния патронника; исключён незапланированный повторный досыл."
+      },
+      blowback: {
+        title: "Свободный затвор",
+        hintL: "Откат затвора давлением газов на дно гильзы",
+        hintR: "Энергия цикла: масса + возвратная пружина",
+        how: "Жёсткого сцепления со стволом нет — затвор удерживается своей инерционной массой и пружиной.",
+        safety: "Разобщитель перехватывает курок после одного выстрела, не давая цепи спуска замкнуться повторно."
+      },
+      gas: {
+        title: "Отвод пороховых газов",
+        hintL: "Газовый поршень + поворотная личинка затвора",
+        hintR: "Энергия цикла: отвод газов из канала ствола",
+        how: "После прохождения пулей газоотводного отверстия газы толкают поршень, который отпирает затвор уже при безопасном остаточном давлении.",
+        safety: "Автоспуск и профиль рамы исключают накол капсюля до полного поворота боевых упоров."
+      }
+    };
+
+    function updateActUI() {
+      const a = actMeta[actMode];
+      actHintLeft.textContent = a.hintL;
+      actHintRight.textContent = a.hintR;
+      actInspector.innerHTML = `
+        <div>
+          <span class="meta-kicker">Кинематическая схема</span>
+          <h3>${a.title}</h3>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span class="kv-key">Принцип работы</span>
+              <div class="kv-val">${a.how}</div>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Барьеры безопасности цикла</span>
+              <div class="kv-val">${a.safety}</div>
+            </div>
+          </div>
+        </div>
+        <div class="note-strip">
+          В любой автоматической схеме критически важен момент отпирания: затвор открывается только после падения пикового давления.
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-act]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        actMode = btn.dataset.act;
+        updateActUI();
+      });
+    });
+    const actAnimBtn = document.getElementById("actAnimBtn");
+    actAnimBtn.addEventListener("click", () => {
+      actAnim = !actAnim;
+      actAnimBtn.classList.toggle("active", actAnim);
+      actAnimBtn.textContent = "Цикл работы: " + (actAnim ? "ВКЛ" : "ПАУЗА");
+    });
+    updateActUI();
+
+    function renderActCanvas(t) {
+      const { ctx, w, h } = fitCanvas(actCanvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const p = actAnim ? (Math.sin(t * 0.003) * 0.5 + 0.5) : 0.2;
+      const cx = w * 0.5, cy = h * 0.54;
+
+      // Receiver & barrel
+      ctx.strokeStyle = "#4b5563"; ctx.lineWidth = 2;
+      ctx.strokeRect(cx - 170, cy - 36, 200, 64);
+      ctx.fillStyle = "#1f2937"; ctx.fillRect(cx + 30, cy - 22, 160, 22);
+      ctx.fillStyle = "#0d1117"; ctx.fillRect(cx + 30, cy - 16, 160, 10);
+
+      const recoil = p * 82;
+      // Return spring
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      const spStart = cx - 160, spEnd = cx - 64 - recoil * 0.7;
+      for (let i = 0; i <= 10; i++) {
+        const sx = spStart + (i / 10) * (spEnd - spStart);
+        const sy = cy - 10 + (i % 2 === 0 ? -6 : 6);
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+
+      // Bolt / carrier
+      ctx.fillStyle = actMode === "bolt" ? "#38bdf8" : (actMode === "blowback" ? "#f59e0b" : "#10b981");
+      ctx.fillRect(cx - 64 - recoil * 0.7, cy - 22, 92, 24);
+
+      if (actMode === "gas") {
+        // Gas tube & piston
+        ctx.strokeStyle = "#10b981"; ctx.strokeRect(cx - 20, cy - 58, 170, 14);
+        ctx.fillStyle = "#34d399";
+        ctx.fillRect(cx + 15 - recoil * 0.7, cy - 54, 80, 6);
+        // Gas pulse flash
+        if (p > 0.15 && p < 0.45) {
+          ctx.fillStyle = "rgba(249, 115, 22, 0.7)";
+          ctx.fillRect(cx + 120, cy - 44, 8, 22);
+        }
+      }
+
+      // Disconnector symbol below
+      ctx.fillStyle = p > 0.5 ? "#34d399" : "#94a3b8";
+      ctx.fillRect(cx - 42, cy + 16, 36, 8);
+      ctx.font = "600 11px Consolas, monospace";
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText(p > 0.5 ? "РАЗОБЩИТЕЛЬ ПЕРЕХВАТИЛ УДАРНИК" : "ЗАПИРАНИЕ КАНАЛА СТВОЛА", 24, 34);
+    }
+
+    // =========================================================
+    // BLOCK 4: Safeties Simulator
+    // =========================================================
+    const safCanvas = document.getElementById("safCanvas");
+    const safInspector = document.getElementById("safInspector");
+    const safHintLeft = document.getElementById("safHintLeft");
+    const safHintRight = document.getElementById("safHintRight");
+    let safMode = "half", dropTestUntil = 0;
+
+    const safMeta = {
+      half: {
+        title: "Предохранительный полувзвод (XVII–XIX вв.)",
+        hintL: "Узел: глубокий вырез на лодыжке курка",
+        desc: "Шептало фиксирует курок на промежуточной позиции. При слабом нажатии на спуск курок не срывается.",
+        risk: "При сильном ударе о твёрдую поверхность тонкий вырез шептала мог сколоться, вызывая случайный срыв.",
+        badge: ["Уязвим к сильному удару", "pill-mid"]
+      },
+      flag: {
+        title: "Механический флажковый предохранитель (XIX–XX вв.)",
+        hintL: "Узел: поворотный вал с вырезом",
+        desc: "Поворотный флажок физически подпирает ударник/шептало и блокирует ход спускового крючка.",
+        risk: "Зависит от внимательности пользователя: при забытом выключении блок остаётся открытым.",
+        badge: ["Надёжен при включении", "pill-ok"]
+      },
+      auto: {
+        title: "Пассивная блокировка ударника (XXI в.)",
+        hintL: "Узел: подпружиненный вертикальный штифт",
+        desc: "Ударник физически перекрыт стальным штифтом. Штифт поднимается только в финале полного выжима спускового крючка.",
+        risk: "Исключает накол капсюля при падении с высоты (drop-safety) даже без внешних флажков.",
+        badge: ["Автоматическая drop-защита", "pill-ok"]
+      }
+    };
+
+    function updateSafUI() {
+      const s = safMeta[safMode];
+      const dropping = performance.now() < dropTestUntil;
+      safHintLeft.textContent = s.hintL;
+      safHintRight.textContent = dropping ? "ИМИТАЦИЯ УДАРА" : "Штатное состояние";
+      safInspector.innerHTML = `
+        <div>
+          <span class="meta-kicker">Механизм защиты</span>
+          <h3>${s.title}</h3>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span class="kv-key">Принцип блокировки</span>
+              <div class="kv-val">${s.desc}</div>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Стойкость при падении</span>
+              <div class="status-line" style="border:none; padding:4px 0 0;">
+                <span>Оценка защиты</span>
+                <span class="pill ${s.badge[1]}">${s.badge[0]}</span>
+              </div>
+              <div class="kv-val" style="margin-top:6px;">${s.risk}</div>
+            </div>
+          </div>
+        </div>
+        <div class="note-strip alert">
+          Никакой механический предохранитель не заменяет соблюдение 4 базовых правил безопасного обращения.
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("[data-saf]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-saf]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        safMode = btn.dataset.saf;
+        updateSafUI();
+      });
+    });
+    document.getElementById("dropTestBtn").addEventListener("click", () => {
+      dropTestUntil = performance.now() + 1800;
+      updateSafUI();
+      setTimeout(updateSafUI, 1850);
+    });
+    updateSafUI();
+
+    function renderSafCanvas(t) {
+      const { ctx, w, h } = fitCanvas(safCanvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const dropping = t < dropTestUntil;
+      const shake = dropping ? Math.sin(t * 0.08) * 7 : 0;
+      const cx = w * 0.5, cy = h * 0.52 + shake;
+
+      // Primer on right
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(cx + 120, cy - 22, 18, 44);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "11px Consolas, monospace";
+      ctx.fillText("КАПСЮЛЬ", cx + 104, cy - 30);
+
+      // Firing pin
+      const pinAdvance = (dropping && safMode === "half") ? 36 : 0;
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(cx - 120 + pinAdvance, cy - 6, 185, 12);
+
+      // Blocking mechanism
+      if (safMode === "half") {
+        ctx.fillStyle = dropping ? "#ef4444" : "#f59e0b";
+        ctx.fillRect(cx - 10, cy + 10, 14, 34);
+        ctx.fillStyle = dropping ? "#f87171" : "#fbbf24";
+        ctx.fillText(dropping ? "УДАР: ВЫСОКАЯ НАГРУЗКА НА ШЕПТАЛО!" : "УПОР ПОЛУВЗВОДА", 24, 34);
+      } else if (safMode === "flag") {
+        ctx.fillStyle = "#34d399";
+        ctx.beginPath(); ctx.arc(cx - 35, cy, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#061224"; ctx.font = "700 10px Consolas, monospace";
+        ctx.fillText("БЛОК", cx - 48, cy + 4);
+        ctx.fillStyle = "#34d399"; ctx.font = "11px Consolas, monospace";
+        ctx.fillText("ПОВОРОТНЫЙ ВАЛ ЖЁСТКО ПЕРЕКРЫВАЕТ ХОД УДАРНИКА", 24, 34);
+      } else {
+        ctx.fillStyle = "#818cf8";
+        ctx.fillRect(cx + 55, cy - 28, 18, 56);
+        ctx.fillStyle = "#a5b4fc";
+        ctx.fillText("ПАССИВНЫЙ ШТИФТ ЗАБЛОКИРОВАЛ КАНАЛ ДО НАЖАТИЯ СПУСКА", 24, 34);
+      }
+    }
+
+    function tick(t) {
+      renderTimelineCanvas(t);
+      renderIgnCanvas(t);
+      renderActCanvas(t);
+      renderSafCanvas(t);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
